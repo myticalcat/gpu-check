@@ -6,7 +6,7 @@ from .base import CheckOutcome, Status, register
 _CHECKPOINT_ENV_VAR = "LCM_CHECKPOINT_DIR"
 
 
-@register(name="lcm_smoke_test", category="model")
+@register(name="lcm_smoke_test", category="lcm")
 def lcm_smoke_test() -> CheckOutcome:
     try:
         import fairseq2  # noqa: F401

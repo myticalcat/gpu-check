@@ -6,7 +6,7 @@ import torch.nn as nn
 from .base import CheckOutcome, Status, register
 
 
-@register(name="multi_gpu_forward", category="model")
+@register(name="multi_gpu_forward", category="multigpu")
 def multi_gpu_forward() -> CheckOutcome:
     if not torch.cuda.is_available():
         return CheckOutcome(status=Status.SKIP, message="no CUDA available, skipping multi-GPU check")

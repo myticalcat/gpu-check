@@ -3,7 +3,7 @@ import time
 from .base import CheckOutcome, Status, register
 
 
-@register(name="vision_forward_pass", category="model")
+@register(name="vision_forward_pass", category="vision")
 def vision_forward_pass() -> CheckOutcome:
     try:
         import torch

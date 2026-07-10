@@ -55,6 +55,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     _import_all_checks()
 
     checks = filter_checks(get_registry(), args.only)
+    if args.only and not checks:
+        print(f"warning: --only '{args.only}' matched no checks", file=sys.stderr)
     results = [run_check(c) for c in checks]
 
     from checks.stack import get_system_info

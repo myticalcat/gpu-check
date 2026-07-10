@@ -21,7 +21,7 @@ def test_parse_args_only_flag():
 def test_filter_checks_returns_all_when_only_none():
     checks = [
         Check(name="a", category="stack", func=lambda: None),
-        Check(name="b", category="model", func=lambda: None),
+        Check(name="b", category="llm", func=lambda: None),
     ]
     assert dgx_check.filter_checks(checks, None) == checks
 
@@ -29,9 +29,9 @@ def test_filter_checks_returns_all_when_only_none():
 def test_filter_checks_filters_by_category():
     checks = [
         Check(name="a", category="stack", func=lambda: None),
-        Check(name="b", category="model", func=lambda: None),
+        Check(name="b", category="llm", func=lambda: None),
     ]
-    filtered = dgx_check.filter_checks(checks, "model")
+    filtered = dgx_check.filter_checks(checks, "llm")
     assert [c.name for c in filtered] == ["b"]
 
 
@@ -63,3 +63,12 @@ def test_exit_code_for_returns_zero_when_no_failures():
 def test_exit_code_for_returns_one_when_any_failure():
     results = [_result(Status.PASS), _result(Status.FAIL)]
     assert dgx_check.exit_code_for(results) == 1
+
+
+def test_main_warns_on_stderr_when_only_matches_no_checks(tmp_path, capsys):
+    json_out = tmp_path / "report.json"
+    exit_code = dgx_check.main(["--only", "nonexistent_category", "--json-out", str(json_out)])
+    captured = capsys.readouterr()
+    assert "warning: --only 'nonexistent_category' matched no checks" in captured.err
+    assert exit_code == 0
+    assert json_out.exists()

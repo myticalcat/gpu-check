@@ -5,7 +5,7 @@ from .base import CheckOutcome, Status, register
 _MODEL_NAME = "sshleifer/tiny-gpt2"
 
 
-@register(name="llm_generation", category="model")
+@register(name="llm_generation", category="llm")
 def llm_generation() -> CheckOutcome:
     try:
         import torch
@@ -36,9 +36,12 @@ def llm_generation() -> CheckOutcome:
 
     text = tokenizer.decode(output_ids[0], skip_special_tokens=True)
     n_tokens = output_ids.shape[-1] - inputs["input_ids"].shape[-1]
-    tokens_per_sec = n_tokens / duration if duration > 0 else float("inf")
+    tokens_per_sec = n_tokens / duration if duration > 0 else 0.0
 
-    message = f"generated {n_tokens} tokens on {device} ({tokens_per_sec:.1f} tok/s)"
+    if duration > 0:
+        message = f"generated {n_tokens} tokens on {device} ({tokens_per_sec:.1f} tok/s)"
+    else:
+        message = f"generated {n_tokens} tokens on {device} (duration too short to measure tok/s)"
     if device == "cpu":
         message += " [ran on CPU, not testing GPU path]"
 

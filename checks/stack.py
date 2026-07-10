@@ -109,6 +109,11 @@ def nccl_allreduce() -> CheckOutcome:
     for p in procs:
         p.join(timeout=60)
 
+    for p in procs:
+        if p.is_alive():
+            p.terminate()
+            p.join(timeout=5)
+
     expected = sum(r + 1 for r in range(world_size))
     values = {}
     while not result_queue.empty():

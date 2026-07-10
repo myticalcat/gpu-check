@@ -124,9 +124,9 @@ python dgx_check.py [--offline] [--cache-dir PATH]
 - No CUDA visible at all (e.g. running this on a laptop before deploying to
   the actual DGX): `cuda_available` FAILs clearly; GPU-dependent checks that
   can't reasonably run on CPU are SKIPped with a message explaining they
-  need CUDA. `vision.py` and `embedding.py` are cheap enough to fall back to
-  CPU and still run, but their result is annotated as "ran on CPU, not
-  testing GPU path" so it isn't mistaken for a real GPU pass.
+  need CUDA. `llm.py`, `vision.py`, and `embedding.py` are cheap enough to
+  fall back to CPU and still run, but their result is annotated as "ran on
+  CPU, not testing GPU path" so it isn't mistaken for a real GPU pass.
 - Any unexpected exception inside a check is caught at the registry level
   and turned into a `FAIL` with the exception message, so one broken check
   never aborts the rest of the run.

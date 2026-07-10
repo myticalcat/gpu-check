@@ -5,7 +5,7 @@ from .base import CheckOutcome, Status, register
 _MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
-@register(name="embedding_encode", category="model")
+@register(name="embedding_encode", category="embedding")
 def embedding_encode() -> CheckOutcome:
     try:
         import torch
